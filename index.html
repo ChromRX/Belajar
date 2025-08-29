@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla Shop</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f0f0f0; 
+            color: #333; 
+        }
+        header { 
+            background-color: #000; 
+            color: #fff; 
+            padding: 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            background-image: url('https://www.tesla.com/sites/default/files/images/tesla-homepage-social.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: linear-gradient(to bottom, transparent, #f0f0f0);
+            z-index: 1;
+        }
+        header h1 { 
+            margin: 0; 
+            font-size: 2em; 
+            position: relative;
+            z-index: 2;
+        }
+        #title-right { 
+            font-size: 1.2em; 
+            font-style: italic; 
+            position: relative;
+            z-index: 2;
+        }
+        nav { 
+            background-color: #222; 
+            padding: 10px; 
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        nav a { 
+            color: #fff; 
+            margin: 0 15px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            transition: color 0.3s; 
+        }
+        nav a:hover { 
+            color: #007bff; 
+        }
+        #banner { 
+            width: 100%; 
+            height: 300px; 
+            object-fit: cover; 
+            display: block; 
+            margin: 0 auto; 
+        }
+        #search { 
+            margin: 20px auto; 
+            text-align: center; 
+            max-width: 600px; 
+            position: relative; 
+            background: linear-gradient(135deg, #007bff, #00d4ff); 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+        }
+        #search input { 
+            padding: 12px; 
+            width: 80%; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 1em; 
+            transition: box-shadow 0.3s; 
+        }
+        #search input:focus { 
+            box-shadow: 0 0 8px rgba(0,0,0,0.3); 
+            outline: none; 
+        }
+        #catalog { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            padding: 20px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        .product { 
+            background: #fff; 
+            border: 1px solid #ddd; 
+            border-radius: 10px; 
+            padding: 20px; 
+            text-align: center; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            transition: transform 0.3s, box-shadow 0.3s; 
+        }
+        .product:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2); 
+        }
+        .product img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 10px; 
+            margin-bottom: 15px; 
+        }
+        .product h3 { 
+            font-size: 1.5em; 
+            margin: 10px 0; 
+        }
+        .product p { 
+            font-size: 1.1em; 
+            color: #555; 
+        }
+        .product button { 
+            background: #007bff; 
+            color: #fff; 
+            border: none; 
+            padding: 12px 20px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 1em; 
+            transition: background 0.3s; 
+        }
+        .product button:hover { 
+            background: #0056b3; 
+        }
+        #cart { 
+            max-width: 1200px; 
+            margin: 40px auto; 
+            padding: 20px; 
+            background: #fff; 
+            border: 1px solid #ddd; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        #cart-items { 
+            list-style: none; 
+            padding: 0; 
+        }
+        #cart-items li { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 15px; 
+            padding: 10px; 
+            border-bottom: 1px solid #eee; 
+        }
+        #cart-items li button { 
+            background: #dc3545; 
+            color: #fff; 
+            border: none; 
+            padding: 8px 12px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+        }
+        #cart-items li button:hover { 
+            background: #c82333; 
+        }
+        #total { 
+            font-size: 1.2em; 
+            font-weight: bold; 
+            margin: 20px 0; 
+        }
+        #view-cart { 
+            background: #007bff; 
+            color: #fff; 
+            border: none; 
+            padding: 12px 20px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 1em; 
+            margin: 10px 0; 
+            display: block; 
+            width: 200px; 
+            text-align: center; 
+        }
+        #view-cart:hover { 
+            background: #0056b3; 
+        }
+        #checkout-now { 
+            background: #28a745; 
+            color: #fff; 
+            border: none; 
+            padding: 15px; 
+            width: 100%; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 1.1em; 
+            transition: background 0.3s; 
+        }
+        #checkout-now:hover { 
+            background: #218838; 
+        }
+        #checkout-form { 
+            max-width: 1200px; 
+            margin: 40px auto; 
+            padding: 20px; 
+            background: #fff; 
+            border: 1px solid #ddd; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            display: none; 
+        }
+        #checkout-form.active { 
+            display: block; 
+        }
+        #checkout-form input { 
+            display: block; 
+            width: 100%; 
+            padding: 10px; 
+            margin-bottom: 15px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+        }
+        #checkout { 
+            background: #28a745; 
+            color: #fff; 
+            border: none; 
+            padding: 15px; 
+            width: 100%; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 1.1em; 
+            transition: background 0.3s; 
+        }
+        #checkout:hover { 
+            background: #218838; 
+        }
+        #comments { 
+            max-width: 1200px; 
+            margin: 40px auto; 
+            padding: 20px; 
+            background: #fff; 
+            border: 1px solid #ddd; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        #comments h2 { 
+            text-align: center; 
+        }
+        .comment { 
+            border-bottom: 1px solid #eee; 
+            padding: 15px; 
+            display: flex; 
+            align-items: flex-start; 
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .comment:last-child {
+            border-bottom: none;
+        }
+        .comment img { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            margin-right: 12px; 
+            flex-shrink: 0;
+        }
+        .comment .details { 
+            flex-grow: 1; 
+        }
+        .comment .details strong { 
+            display: block; 
+            color: #333; 
+            margin-bottom: 2px; 
+        }
+        .comment .stars { 
+            color: #f1c40f; 
+            margin: 5px 0; 
+            font-size: 0.9em; 
+        }
+        .comment p { 
+            margin: 5px 0 0 0; 
+            color: #666; 
+            font-size: 0.95em; 
+            line-height: 1.4; 
+        }
+        .comment .meta { 
+            font-size: 0.8em; 
+            color: #999; 
+            margin-top: 5px; 
+        }
+        footer { 
+            background: #181818;
+            color: #fff;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+        .footer-section h3 {
+            color: #ffc83d;
+            font-size: 1.5em;
+            margin-bottom: 1em;
+            font-weight: bold;
+        }
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            font-size: 1em;
+            margin-bottom: 0.5em;
+            text-decoration: none;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section ul li {
+            margin-bottom: 0.5em;
+        }
+        .footer-section a:hover {
+            color: #ffc83d;
+            text-decoration: underline;
+        }
+        .social-icons {
+            display: flex;
+            gap: 1em;
+            margin-top: 1em;
+        }
+        .social-icons a {
+            font-size: 1.5em;
+            color: #ffc83d;
+            transition: color 0.3s;
+            background: none;
+            padding: 0.2em;
+        }
+        .social-icons a:hover {
+            color: #fff;
+        }
+        .newsletter-form {
+            margin-top: 1em;
+        }
+        .newsletter-form input[type="email"] {
+            padding: 0.7em;
+            border-radius: 5px;
+            border: none;
+            width: 100%;
+            font-size: 1em;
+        }
+        @media (max-width: 900px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+        }
+        @media (max-width: 600px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tesla Shop</h1>
+        <div id="">
+            <nav>
+                <a href="#catalog">Katalog</a>
+                <a href="#cart">Keranjang</a>
+                <a href="#comments">Komentar</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <img id="banner" src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Promo-Model-3-Desktop-US-July.png" alt="Tesla Banner">
+
+    <!-- Pencarian -->
+    <div id="search">
+        <input type="text" id="searchInput" placeholder="Cari produk (misal: Model 3 atau Starlink)" onkeyup="searchProducts()">
+    </div>
+
+    <!-- Katalog Produk -->
+    <section id="catalog">
+        <div class="product" data-name="Model S" data-price="1500000000">
+            <img src="https://www.tesla.com/sites/default/files/modelsx-new/social/model-s-social.jpg" alt="Model S">
+            <h3>Model S</h3>
+            <p>Harga: Rp 1.500.000.000</p>
+            <p>Deskripsi: Mobil listrik premium dengan performa tinggi dan jarak tempuh hingga 652 km.</p>
+            <button onclick="addToCart('Model S', 1500000000)">Tambah ke Keranjang</button>
+        </div>
+        <div class="product" data-name="Model 3" data-price="800000000">
+            <img src="https://www.tesla.com/sites/default/files/model3-new/social/model3-social.jpg" alt="Model 3">
+            <h3>Model 3</h3>
+            <p>Harga: Rp 800.000.000</p>
+            <p>Deskripsi: Mobil listrik terjangkau dengan akselerasi cepat dan fitur autopilot.</p>
+            <button onclick="addToCart('Model 3', 800000000)">Tambah ke Keranjang</button>
+        </div>
+        <div class="product" data-name="Model X" data-price="1800000000">
+            <img src="https://www.tesla.com/sites/default/files/modelx-new/social/model-x-social.jpg" alt="Model X">
+            <h3>Model X</h3>
+            <p>Harga: Rp 1.800.000.000</p>
+            <p>Deskripsi: SUV listrik dengan pintu falcon wing dan kapasitas 7 penumpang.</p>
+            <button onclick="addToCart('Model X', 1800000000)">Tambah ke Keranjang</button>
+        </div>
+        <div class="product" data-name="Model Y" data-price="900000000">
+            <img src="https://www.tesla.com/sites/default/files/modely-new/social/model-y-social.jpg" alt="Model Y">
+            <h3>Model Y</h3>
+            <p>Harga: Rp 900.000.000</p>
+            <p>Deskripsi: Crossover listrik serbaguna dengan ruang bagasi luas.</p>
+            <button onclick="addToCart('Model Y', 900000000)">Tambah ke Keranjang</button>
+        </div>
+        <div class="product" data-name="Cybertruck" data-price="1200000000">
+            <img src="https://www.tesla.com/xNVh4yUEc3BOn-Q/cybertruck_social.jpg" alt="Cybertruck">
+            <h3>Cybertruck</h3>
+            <p>Harga: Rp 1.200.000.000</p>
+            <p>Deskripsi: Truk listrik tangguh dengan desain futuristik dan daya angkut tinggi.</p>
+            <button onclick="addToCart('Cybertruck', 1200000000)">Tambah ke Keranjang</button>
+        </div>
+        <div class="product" data-name="Powerwall" data-price="150000000">
+            <img src="https://www.tesla.com/sites/default/files/energy/powerwall_social.jpg" alt="Powerwall">
+            <h3>Powerwall</h3>
+            <p>Harga: Rp 150.000.000</p>
+            <p>Deskripsi: Baterai rumah untuk penyimpanan energi surya.</p>
+            <button onclick="addToCart('Powerwall', 150000000)">Tambah ke Keranjang</button>
+        </div>
+        <div class="product" data-name="Tesla Powerbank" data-price="500000">
+            <img src="https://via.placeholder.com/300?text=Tesla+Powerbank" alt="Tesla Powerbank">
+            <h3>Tesla Powerbank</h3>
+            <p>Harga: Rp 500.000</p>
+            <p>Deskripsi: Powerbank portabel dengan kapasitas tinggi untuk pengisian cepat.</p>
+            <button onclick="addToCart('Tesla Powerbank', 500000)">Tambah ke Keranjang</button>
+        </div>
+        <div class="product" data-name="Starlink Kit" data-price="7000000">
+            <img src="https://www.starlink.com/assets/images/social/share.jpg" alt="Starlink Kit">
+            <h3>Starlink Kit</h3>
+            <p>Harga: Rp 7.000.000</p>
+            <p>Deskripsi: Internet satelit berkecepatan tinggi untuk area terpencil.</p>
+            <button onclick="addToCart('Starlink Kit', 7000000)">Tambah ke Keranjang</button>
+        </div>
+    </section>
+
+    <!-- Keranjang -->
+    <section id="cart">
+        <h2>Keranjang Belanja</h2>
+        <button id="view-cart" onclick="viewCart()">Lihat Keranjang</button>
+        <ul id="cart-items" style="display: none;"></ul>
+        <p id="total">Total: Rp 0</p>
+        <button id="checkout-now" onclick="showCheckoutForm()" style="display: none;">Checkout Now</button>
+    </section>
+
+    <!-- Checkout -->
+    <section id="checkout-form">
+        <h2>Checkout</h2>
+        <form onsubmit="return false;">
+            <input type="text" id="name" placeholder="Nama Lengkap" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="text" id="address" placeholder="Alamat Pengiriman" required>
+            <button id="checkout" onclick="checkout()">Proses Checkout</button>
+        </form>
+    </section>
+
+    <!-- Komentar -->
+    <section id="comments">
+        <h2>Komentar Pengguna</h2>
+        <div style="background:#fff; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.08); padding:2rem;">
+                <div style="display:flex; align-items:center; margin-bottom:1rem;">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYqQ1CMAzdUgujUfBMU5MRHC9j3vVm_lqDaA&s" alt="BONEz" style="width:48px; height:48px; border-radius:50%; margin-right:1rem;">
+                    <div>
+                        <strong style="color:#0affeb;">Bone Mabar
+                            <span style="background:#0affeb; color:#fff; font-size:0.7rem; border-radius:4px; padding:2px 6px; margin-left:6px; vertical-align:middle;">DEV</span>
+                        </strong>
+                        <span style="color:#f0c14b;">★★★★★</span>
+                        <div style="font-size:0.9rem; color:#888;">Bandung, Indonesia · Mei 2025</div>
+                    </div>
+                </div>
+            <p>Sebagai developer NezExpress, saya bangga melihat traveler menikmati fitur-fitur baru! Jangan ragu kasih feedback, ya. Happy traveling! 🚀</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <li><a href="#catalog">Katalog</a></li>
+                <li><a href="#cart">Keranjang</a></li>
+                <li><a href="#comments">Komentar</a>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@teslashop.com</p>
+                <p>Phone: +1 (800) 555-1234</p>
+                <p>Address: 123 Travel Lane, Adventure City, World</p>
+                <div class="social-icons">
+                    <a href="https://facebook.com/nezexpress" target="_blank">🟦</a>
+                    <a href="https://twitter.com/nezexpress" target="_blank">𝕏</a>
+                    <a href="https://instagram.com/nezexpress" target="_blank">📷</a>
+                    <a href="https://linkedin.com/company/nezexpress" target="_blank">🔗</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>About TeslaShop</h3>
+                <p>TeslaShop is the place we can buy futuristic item with premium quality</p>
+                <p>© 2025 TeslaShop. All rights reserved.</p>
+                <p>Hosted by GitHub, Made by BONX using Grok 3.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        // Menambahkan produk ke keranjang
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+            alert(`${name} ditambahkan ke keranjang!`);
+        }
+
+        // Menghapus produk dari keranjang
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Memperbarui tampilan keranjang
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const totalElem = document.getElementById('total');
+            const checkoutButton = document.getElementById('checkout-now');
+            cartItems.innerHTML = '';
+            total = 0;
+            cart.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `${item.name} - Rp ${item.price.toLocaleString('id-ID')} <button onclick="removeFromCart(${index})">Hapus</button>`;
+                cartItems.appendChild(li);
+                total += item.price;
+            });
+            totalElem.textContent = `Total: Rp ${total.toLocaleString('id-ID')}`;
+            checkoutButton.style.display = cart.length > 0 ? 'block' : 'none';
+        }
+
+        // Menampilkan atau menyembunyikan keranjang
+        function viewCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.style.display = cartItems.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Menampilkan form checkout
+        function showCheckoutForm() {
+            if (cart.length === 0) {
+                alert('Keranjang kosong!');
+                return;
+            }
+            document.getElementById('checkout-form').classList.add('active');
+            document.getElementById('cart-items').style.display = 'block';
+            window.scrollTo({ top: document.getElementById('checkout-form').offsetTop, behavior: 'smooth' });
+        }
+
+        // Pencarian produk
+        function searchProducts() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const products = document.querySelectorAll('.product');
+            products.forEach(product => {
+                const name = product.dataset.name.toLowerCase();
+                product.style.display = name.includes(input) ? 'block' : 'none';
+            });
+        }
+
+        // Proses checkout
+        function checkout() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+            if (!name || !email || !address) {
+                alert('Mohon isi semua field checkout!');
+                return;
+            }
+            alert(`Checkout berhasil! Total pembayaran: Rp ${total.toLocaleString('id-ID')}. Dikirim ke: ${address}. Terima kasih, ${name}!`);
+            cart = [];
+            updateCart();
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('address').value = '';
+            document.getElementById('checkout-form').classList.remove('active');
+            document.getElementById('cart-items').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
